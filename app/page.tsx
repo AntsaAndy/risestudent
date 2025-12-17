@@ -120,7 +120,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-
+      
       {/* --- MODAL --- */}
       <Modal isOpen={isOpen} onClose={close}>
         <LoginForm />

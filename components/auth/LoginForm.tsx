@@ -3,10 +3,31 @@
 
 import { useState } from "react";
 import { User, Lock, EyeOff, Mail, BadgeCheck } from "lucide-react";
+import { signIn } from "next-auth/react";
+import { useRouter } from "next/navigation";
 
 export default function LoginForm() {
-  const [isLogin, setIsLogin] = useState(true); // État pour basculer entre Login et Sign Up
+  const [isLogin, setIsLogin] = useState(true); 
+  // à l'intérieur du composant
+const router = useRouter();
 
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+  alert("Le bouton fonctionne !"); 
+  setIsLogin(true);
+  const result = await signIn("credentials", {
+    email: "admin@test.com", 
+    password: "123456",
+    redirect: false,
+  });
+
+  if (result?.error) {
+    alert("Erreur de connexion !");
+  } else {
+    router.push("/dashboard"); // Makany amn dashboard
+    router.refresh();
+  }
+};
   return (
     <div className="flex w-full h-full transition-all duration-500">
       {/* CÔTÉ GAUCHE : Formulaire */}
@@ -84,7 +105,7 @@ export default function LoginForm() {
               {isLogin ? "incription" : "Vous avez deja une compte ?"}
             </button>
           </div>
-        </form>
+        </form> 
       </div>
 
       {/* CÔTÉ DROIT : Visuel (Reste le même mais on peut changer la couleur pour le Sign Up) */}
